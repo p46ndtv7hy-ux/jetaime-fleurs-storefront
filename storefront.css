@@ -1,0 +1,218 @@
+/* Je T’aime Fleurs — premium Ecwid storefront styling v2
+   Editorial ivory / burgundy / champagne visual system.
+   Visual styling only; native Ecwid commerce functions remain in control.
+*/
+:root {
+  --jtf-ivory: #f8f5f0;
+  --jtf-paper: #fffdf9;
+  --jtf-burgundy: #54232e;
+  --jtf-burgundy-dark: #35151d;
+  --jtf-champagne: #b99a72;
+  --jtf-ink: #292421;
+  --jtf-muted: #817872;
+  --jtf-line: #e8e0d7;
+  --jtf-serif: "Cormorant Garamond", "Bodoni 72", "Didot", Georgia, serif;
+  --jtf-sans: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Store boundary */
+.ec-size .ec-store,
+.ecwid,
+.ecwid-productBrowser {
+  color: var(--jtf-ink);
+  font-family: var(--jtf-sans);
+  -webkit-font-smoothing: antialiased;
+}
+.ec-size .ec-store { background: var(--jtf-paper); }
+.ec-size .ec-store a, .ecwid a { color: var(--jtf-burgundy); }
+.ec-size .ec-store a:hover, .ecwid a:hover { color: var(--jtf-burgundy-dark); }
+
+/* Headings and product typography */
+.ec-size .ec-store .grid-product__title,
+.ec-size .ec-store .product-details__product-title,
+.ec-size .ec-store .grid-category__title,
+.ec-size .ec-store .ec-header-h1,
+.ec-size .ec-store h1,
+.ec-size .ec-store h2 {
+  color: var(--jtf-ink);
+  font-family: var(--jtf-serif);
+  font-weight: 500;
+  letter-spacing: .01em;
+}
+.ec-size .ec-store .grid-product__title {
+  font-size: clamp(18px, 2vw, 25px);
+  line-height: 1.08;
+}
+.ec-size .ec-store .product-details__product-title {
+  line-height: 1.02;
+  font-size: clamp(32px, 4vw, 48px);
+}
+.ec-size .ec-store .grid-category__title { font-size: 20px; }
+
+/* Catalog layout */
+.ec-size .ec-store .grid__products,
+.ec-size .ec-store .grid__categories {
+  gap: 28px;
+}
+.ec-size .ec-store .grid-product__wrap,
+.ec-size .ec-store .grid-category__wrap {
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
+.ec-size .ec-store .grid-product__wrap { padding: 0 0 12px; }
+.ec-size .ec-store .grid-product__image,
+.ec-size .ec-store .grid-category__image {
+  background: var(--jtf-ivory);
+  overflow: hidden;
+}
+.ec-size .ec-store .grid-product__image img,
+.ec-size .ec-store .grid-category__image img {
+  transition: transform .5s ease;
+}
+@media (hover:hover) {
+  .ec-size .ec-store .grid-product__wrap:hover .grid-product__image img,
+  .ec-size .ec-store .grid-category__wrap:hover .grid-category__image img {
+    transform: scale(1.025);
+  }
+}
+.ec-size .ec-store .grid-product__title,
+.ec-size .ec-store .grid-product__price {
+  text-align: center;
+}
+.ec-size .ec-store .grid-product__price,
+.ec-size .ec-store .product-details__product-price,
+.ec-size .ec-store .details-product-price {
+  color: var(--jtf-burgundy);
+  font-weight: 500;
+  letter-spacing: .02em;
+}
+.ec-size .ec-store .product-details__product-description {
+  color: #625a54;
+  line-height: 1.8;
+}
+
+/* Category strip: turns Ecwid's native subcategory tiles into a horizontal
+   scroll row where the store theme renders subcategories in this container. */
+.ec-size .ec-store .grid__categories {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  gap: 18px;
+  padding: 4px 2px 16px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--jtf-champagne) transparent;
+  -webkit-overflow-scrolling: touch;
+}
+.ec-size .ec-store .grid__categories > * {
+  flex: 0 0 clamp(145px, 19vw, 220px);
+  min-width: 0;
+}
+.ec-size .ec-store .grid-category__image {
+  aspect-ratio: 4 / 5;
+}
+.ec-size .ec-store .grid-category__title {
+  text-align: center;
+  margin-top: 10px;
+}
+
+/* Product page details */
+.ec-size .ec-store .product-details,
+.ec-size .ec-store .product-details__product {
+  color: var(--jtf-ink);
+}
+.ec-size .ec-store .product-details__product-price,
+.ec-size .ec-store .details-product-price {
+  font-size: 22px;
+}
+.ec-size .ec-store .product-details__product-description {
+  max-width: 62ch;
+}
+
+/* Buttons */
+.ec-size .ec-store .form-control--button,
+.ec-size .ec-store .form-control__button,
+.ec-size .ec-store .ecwid-btn--primary,
+.ec-size .ec-store .details-product-purchase__add-to-cart,
+.ec-size .ec-store .product-details__add-to-cart {
+  background: var(--jtf-burgundy);
+  border: 1px solid var(--jtf-burgundy);
+  color: #fff;
+  border-radius: 2px;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  font-family: var(--jtf-sans);
+  font-size: 11px;
+  font-weight: 600;
+  min-height: 44px;
+  box-shadow: none;
+}
+.ec-size .ec-store .form-control--button:hover,
+.ec-size .ec-store .form-control__button:hover,
+.ec-size .ec-store .ecwid-btn--primary:hover,
+.ec-size .ec-store .details-product-purchase__add-to-cart:hover,
+.ec-size .ec-store .product-details__add-to-cart:hover {
+  background: var(--jtf-burgundy-dark);
+  border-color: var(--jtf-burgundy-dark);
+  color: #fff;
+}
+
+/* Filters, sorting, breadcrumbs */
+.ec-size .ec-store .ec-store__filter,
+.ec-size .ec-store .ec-store__sort,
+.ec-size .ec-store .breadcrumbs,
+.ec-size .ec-store .ec-store__breadcrumbs {
+  color: var(--jtf-muted);
+  letter-spacing: .04em;
+  font-family: var(--jtf-sans);
+}
+
+/* Form controls */
+.ec-size .ec-store .form-control__select,
+.ec-size .ec-store .form-control__text,
+.ec-size .ec-store input,
+.ec-size .ec-store select,
+.ec-size .ec-store textarea {
+  border-color: var(--jtf-line);
+  border-radius: 2px;
+  box-shadow: none;
+}
+
+/* Cart styling, without changing cart behavior */
+.ec-size .ec-store .ec-cart,
+.ec-size .ec-store .ecwid-minicart { color: var(--jtf-ink); }
+.ec-size .ec-store .ec-cart__title,
+.ec-size .ec-store .ec-cart-item__title {
+  font-family: var(--jtf-serif);
+}
+.ec-size .ec-store .ec-cart__total,
+.ec-size .ec-store .ec-cart__subtotal {
+  color: var(--jtf-burgundy);
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  .ec-size .ec-store .grid__products {
+    gap: 22px 12px;
+  }
+  .ec-size .ec-store .grid__categories {
+    gap: 12px;
+    margin-left: -4px;
+    margin-right: -4px;
+  }
+  .ec-size .ec-store .grid__categories > * {
+    flex-basis: 142px;
+  }
+  .ec-size .ec-store .grid-product__title { font-size: 17px; }
+  .ec-size .ec-store .grid-product__price { font-size: 15px; }
+  .ec-size .ec-store .product-details__product-title { font-size: 34px; }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .ec-size .ec-store *, .ecwid * {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
